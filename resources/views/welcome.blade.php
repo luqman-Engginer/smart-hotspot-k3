@@ -110,6 +110,12 @@
             color: #1d4ed8;
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .hw-chip {
             display: inline-flex;
             align-items: center;
@@ -129,6 +135,24 @@
             height: 7px;
             border-radius: 999px;
             background: #2563eb;
+        }
+
+        .btn-login-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: background 0.15s;
+        }
+
+        .btn-login-top:hover {
+            background: #1d4ed8;
         }
 
         /* Hero Section */
@@ -191,6 +215,53 @@
             border: 1px solid #dbeafe;
             padding: 1px 6px;
             border-radius: 6px;
+        }
+
+        .hero-cta-row {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 12px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.55);
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
         }
 
         .hero-highlights {
@@ -766,7 +837,8 @@
             .steps-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            .nav-links {
+            .nav-links,
+            .hw-chip {
                 display: none;
             }
             .hero-title {
@@ -801,10 +873,24 @@
                 <a href="#simulasi">Simulasi &amp; Tim</a>
             </nav>
 
-            <span class="hw-chip">
-                <span class="pulse-dot"></span>
-                <span>RB941-2nD-TC</span>
-            </span>
+            <div class="topbar-actions">
+                <span class="hw-chip">
+                    <span class="pulse-dot"></span>
+                    <span>RB941-2nD-TC</span>
+                </span>
+
+                @auth
+                    <a href="{{ route('admin.dashboard') }}" class="btn-login-top">
+                        <span>Dashboard</span>
+                        <span>&rarr;</span>
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-login-top">
+                        <span>Login Admin</span>
+                        <span>&rarr;</span>
+                    </a>
+                @endauth
+            </div>
         </div>
     </header>
 
@@ -824,6 +910,24 @@
                 <p class="hero-desc">
                     <strong>Smart Hotspot K3</strong> adalah aplikasi web manajemen jaringan hasil kolaborasi <strong>TKJ &amp; RPL Kelompok 3</strong> untuk mengelola akun pengguna hotspot, memantau sesi klien aktif secara langsung, mengatur batas waktu akses (<code>limit-uptime</code>), dan memutus sesi yang bermasalah.
                 </p>
+
+                <div class="hero-cta-row">
+                    @auth
+                        <a href="{{ route('admin.dashboard') }}" class="btn-primary">
+                            <span>Buka Panel Admin</span>
+                            <span>&rarr;</span>
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="btn-primary">
+                            <span>Masuk Halaman Login</span>
+                            <span>&rarr;</span>
+                        </a>
+                    @endauth
+
+                    <a href="#fitur" class="btn-secondary">
+                        <span>Jelajahi Fitur</span>
+                    </a>
+                </div>
 
                 <div class="hero-highlights">
                     <div class="highlight-box">
