@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>Hotspot Login — Smart Hotspot K3</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --navy: #0b1221;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --blue-soft: #eff6ff;
+            --blue-border: #bfdbfe;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+            --danger-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        .topbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+        }
+
+        .topbar-inner {
+            max-width: 960px;
+            height: 60px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #ffffff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pill-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            border: 1px solid var(--blue-border);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--blue);
+        }
+
+        .main-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        .card-accent {
+            height: 5px;
+            background: linear-gradient(90deg, #1d4ed8, #2563eb, #0ea5e9);
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .hero-box {
+            background: var(--navy);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .hero-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #7dd3fc;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .hero-desc {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .error-box {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-btn:hover {
+            text-decoration: underline;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 10px 13px;
+            font-size: 13px;
+            color: var(--text-main);
+            background: var(--bg-soft);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        }
+
+        .input-control:focus {
+            background: #ffffff;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 6px;
+            padding: 11px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--blue);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-submit:hover {
+            background: var(--blue-hover);
+        }
+
+        .card-footer {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 480px) {
+            .card-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script src="/md5.js"></script>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-badge">MT</div>
+                <div>
+                    <div class="brand-title">HotspotOS Portal</div>
+                    <div class="brand-sub">Kelompok 3 • TKJ &amp; RPL</div>
+                </div>
+            </div>
+
+            <span class="pill-status">
+                <span class="dot"></span>
+                MikroTik Hotspot
+            </span>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div class="card">
+            <div class="card-accent"></div>
+
+            <div class="card-body">
+                <div class="hero-box">
+                    <div>
+                        <div class="hero-tag">CAPTIVE PORTAL</div>
+                        <div class="hero-title">Masuk Internet</div>
+                        <div class="hero-desc">Gunakan akun hotspot yang terdaftar</div>
+                    </div>
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                        <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                        <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                    </svg>
+                </div>
+
+                <div id="errorBox" class="error-box" style="display: none;"></div>
+
+                <form name="sendin" action="$(link-login-only)" method="post" style="display: none;">
+                    <input type="hidden" name="username">
+                    <input type="hidden" name="password">
+                    <input type="hidden" name="dst" value="$(dst)">
+                    <input type="hidden" name="popup" value="true">
+                </form>
+
+                <form id="loginForm" name="login" action="$(link-login-only)" method="post" onsubmit="return handleHotspotLogin()">
+                    <input type="hidden" name="dst" value="$(dst)">
+                    <input type="hidden" name="popup" value="true">
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="username">Username Hotspot</label>
+                        </div>
+                        <input
+                            id="username"
+                            name="username"
+                            type="text"
+                            value="$(username)"
+                            placeholder="Masukkan username"
+                            autocomplete="username"
+                            required
+                            class="input-control"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <button type="button" id="togglePassBtn" class="toggle-btn" onclick="togglePassword()">
+                                Tampilkan
+                            </button>
+                        </div>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Masukkan password"
+                            autocomplete="current-password"
+                            required
+                            class="input-control"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Hubungkan ke Hotspot
+                    </button>
+                </form>
+            </div>
+
+            <div class="card-footer">
+                <span>hAP lite • RB941</span>
+                <span>Smart Hotspot K3</span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const btn = document.getElementById('togglePassBtn');
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btn.textContent = isPass ? 'Sembunyikan' : 'Tampilkan';
+        }
+
+        function handleHotspotLogin() {
+            const userInput = document.getElementById('username');
+            const passInput = document.getElementById('password');
+
+            const chapId = "$(chap-id)";
+            const chapChallenge = "$(chap-challenge)";
+            if (typeof hexMD5 === 'function' && chapId && !chapId.startsWith("$(") && document.sendin) {
+                document.sendin.username.value = userInput.value;
+                document.sendin.password.value = hexMD5(chapId + passInput.value + chapChallenge);
+                document.sendin.submit();
+                return false;
+            }
+            return true;
+        }
+
+        (function () {
+            const rawError = `$(error)`;
+            if (rawError && !rawError.includes("$(error)") && rawError.trim() !== "") {
+                const box = document.getElementById('errorBox');
+                box.textContent = rawError;
+                box.style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
