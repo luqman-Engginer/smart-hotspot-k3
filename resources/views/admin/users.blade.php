@@ -86,7 +86,6 @@
         </div>
     </div>
 
-    {{-- Tabel Daftar User Hotspot --}}
     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -101,14 +100,23 @@
                     class="w-full sm:w-60 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                 >
 
-                <select
-                    x-model="statusFilter"
-                    class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 focus:border-blue-600 focus:outline-none"
-                >
-                    <option value="all">Semua status</option>
-                    <option value="active">Aktif</option>
-                    <option value="inactive">Nonaktif</option>
-                </select>
+                <div class="relative w-full sm:w-auto min-w-[155px]">
+                    <select
+                        x-model="statusFilter"
+                        aria-label="Filter status user"
+                        class="w-full appearance-none bg-none rounded-xl border border-slate-200 bg-slate-50 focus:bg-white pl-3.5 pr-9 py-2 text-xs font-medium text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 cursor-pointer"
+                    >
+                        <option value="all">Semua status</option>
+                        <option value="active">Aktif</option>
+                        <option value="inactive">Nonaktif</option>
+                    </select>
+
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 8l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                </div>
             </div>
         </div>
 
